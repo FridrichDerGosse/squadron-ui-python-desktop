@@ -10,7 +10,7 @@
 import typing as tp
 
 
-class _SquadronApiError(Exception):
+class SquadronApiError(Exception):
     """
     Generic SquadronApiError class.
 
@@ -23,55 +23,53 @@ class _SquadronApiError(Exception):
     def __init__(
         self,
         message: str | None = None,
-        *args: tp.Any,
-        **kwargs: tp.Any,
+        *args: tp.Any
     ) -> None:
         """
         SquadronApiError constructor.
 
         :param message: Error message.
         :param args: Positional arguments.
-        :param kwargs: Keyword arguments.
         """
-        super().__init__(message or self._DEFAULT_MESSAGE, *args, **kwargs)
+        super().__init__(message or self._DEFAULT_MESSAGE, *args)
 
 
-class SquadronApiUnhashablePasswordError(_SquadronApiError):
+class SquadronApiUnhashablePasswordError(SquadronApiError):
     """Raised when the password is not hashable (Status 400)."""
 
     STATUS_CODE = 400
     _DEFAULT_MESSAGE = "The given password is not hashable (Status 400)."
 
 
-class SquadronApiInvalidTokenError(_SquadronApiError):
+class SquadronApiInvalidTokenError(SquadronApiError):
     """Raised when the API token is invalid (Status 401)."""
 
     STATUS_CODE = 401
     _DEFAULT_MESSAGE = "Access token is invalid or expired (Status 401)."
 
 
-class SquadronApiInvalidCredentialsError(_SquadronApiError):
+class SquadronApiInvalidCredentialsError(SquadronApiError):
     """Raised when the entered credentials are invalid (Status 401)."""
 
     STATUS_CODE = 401
     _DEFAULT_MESSAGE = "The given credentials are invalid (Status 401)."
 
 
-class SquadronApiUserNotFoundError(_SquadronApiError):
+class SquadronApiUserNotFoundError(SquadronApiError):
     """Raised when the user is not found (Status 404)."""
 
     STATUS_CODE = 404
     _DEFAULT_MESSAGE = "The user is not found (Status 404)."
 
 
-class SquadronApiUserAlreadyRegisteredError(_SquadronApiError):
+class SquadronApiUserAlreadyRegisteredError(SquadronApiError):
     """Raised when the user is already registered (Status 409)."""
 
     STATUS_CODE = 409
     _DEFAULT_MESSAGE = "The user is already registered (Status 409)."
 
 
-class SquadronApiHttpStatusError(_SquadronApiError):
+class SquadronApiHttpStatusError(SquadronApiError):
     """Raised when an unknown HTTP status code is returned (Status unknown)."""
 
     STATUS_CODE = -1

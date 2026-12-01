@@ -16,7 +16,7 @@ if tp.TYPE_CHECKING:
 class BaseResource:
     """Base shared API resource class."""
 
-    __slots__ = ("_api_client",)
+    __slots__: tuple[str, ...] = ("_api_client",)
 
     _api_client: ApiClient
 

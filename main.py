@@ -26,8 +26,21 @@ api_key = "" if api_key is None else api_key
 
 api = ApiClient(base_url=api_key)
 
+async def test_run():
+    print(await api.auth.login(username="Test5", password="123"))
 
-asyncio.run(api.auth.login(username="Test5", password="123"))
+    print(await api.user.user_all())
+    print(await api.user.user_me())
+    print(await api.user.user(username="test5"))
+
+    print(await api.status.status(username="test5"))
+    print(await api.status.status_me())
+    print(await api.status.status_all())
+
+    print(await api.alert.alerts())
+
+
+asyncio.run(test_run())
 
 # if __name__ == "__main__":
 #     app_ui = App()
