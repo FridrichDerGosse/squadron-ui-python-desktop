@@ -3,8 +3,8 @@ name = "squadron-ui-python-desktop"
 version = "0.0.0"
 description = ""
 authors = [
-    {name = "LukasKrah", email = "me@nilus.ink"},
-    {name = "Nilusink", email = "..."}
+    {name = "LukasKrah"},
+    {name = "Nilusink"}
 ]
 license = "GPL-3.0"
 license-files = ["LICENSE"]
