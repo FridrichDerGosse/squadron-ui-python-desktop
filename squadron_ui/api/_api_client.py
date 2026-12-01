@@ -11,7 +11,7 @@ import typing as tp
 
 from httpx import AsyncClient, HTTPStatusError
 
-from api import SquadronApiInvalidTokenError, SquadronApiUserNotFoundError
+from ._exceptions import SquadronApiInvalidTokenError, SquadronApiUserNotFoundError
 from ._constants import ApiMethods
 from ._resources import AuthResource
 

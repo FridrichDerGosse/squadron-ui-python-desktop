@@ -29,8 +29,7 @@ api = ApiClient(base_url=api_key)
 
 asyncio.run(api.auth.login(username="Test5", password="123"))
 
-exit()
-if __name__ == "__main__":
-    app_ui = App()
-
-    app_ui.show_tray_window()
+# if __name__ == "__main__":
+#     app_ui = App()
+#
+#     app_ui.show_tray_window()
