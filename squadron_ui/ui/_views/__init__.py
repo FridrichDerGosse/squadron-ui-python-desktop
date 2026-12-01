@@ -7,4 +7,4 @@
 | ``Authors``: LukasKrah
 """
 
-from ._dashboard_view import DashboardView
+from ._dashboard_view import DashboardView as DashboardView

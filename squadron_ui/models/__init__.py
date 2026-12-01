@@ -7,4 +7,5 @@
 | ``Authors``: LukasKrah
 """
 
-from ._user_status import UserStatus, UserStatusData
+from ._user_status import UserStatus as UserStatus
+from ._user_status import UserStatusData as UserStatusData

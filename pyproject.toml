@@ -3,28 +3,29 @@ name = "squadron-ui-python-desktop"
 version = "0.0.0"
 description = ""
 authors = [
-    {name = "LukasKrah", email = "me@nilus.ink"},
-    {name = "Nilusink", email = "..."}
+    { name = "LukasKrah" }
 ]
-license = "GPL-3.0"
+license = "GPL-3.0-only"
 license-files = ["LICENSE"]
-readme = {file = "README.md", content-type = "text/markdown"}
-requires-python = "==3.14"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = "==3.15.*"
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Environment :: Win32 (MS Windows)",
     "Intended Audience :: Developers",
     "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Natural Language :: English",
     "Operating System :: Microsoft :: Windows :: Windows 10",
     "Operating System :: Microsoft :: Windows :: Windows 11",
     "Programming Language :: C++",
-    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
 [project.urls]
 Repository = "https://github.com/FridrichDerGosse/squadron-ui-python-desktop"
+
+[tool.setuptools.packages.find]
+include = ["squadron_ui*"]
 
 [tool.ruff]
 # https://docs.astral.sh/ruff/
@@ -56,13 +57,16 @@ exclude = [
     "node_modules",
     "site-packages",
     "venv",
+    ".idea",
+    ".github",
+    ".ruff_cache"
 ]
 
 # Same as Black.
 line-length = 88
 indent-width = 4
 
-target-version = "py314"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -77,10 +81,8 @@ ignore = [
     "collection-literal-concatenation",
     "unnecessary-multiline-docstring",
     "relative-imports",
-    "unsorted-dunder-slots",
     "repeated-equality-comparison", # For speed reasons - using a set is slower,
     "if-stmt-min-max", # For speed reasons - using max is slower
-    "unsorted-dunder-all",
     "typed-argument-default-in-stub",
     "PTH",
     "if-expr-min-max",
@@ -108,6 +110,9 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 # Enable `from __future__ import annotations` imports
 future-annotations = true
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["assert"]
+
 [tool.ruff.format]
 # Like Black, use double quotes for strings.
 quote-style = "double"
@@ -126,8 +131,6 @@ line-ending = "auto"
 docstring-code-format = false
 docstring-code-line-length = "dynamic"  # adhere to global line length limit
 
-[tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["unused-import", "undefined-local-with-import-star"]
 
 [tool.ruff.lint.pyflakes]
 allowed-unused-imports = ["icecream.ic"]
@@ -138,7 +141,7 @@ strict = true
 [tool.isort]
 # https://isort.readthedocs.io/en/latest/configuration/options.html
 multi_line_output = 9
-py_version = 312
+py_version = 315
 order_by_type = false
 use_parentheses = true
 ensure_newline_before_comments = true
@@ -146,3 +149,7 @@ line_length = 88
 indent = 4
 atomic = true
 balanced_wrapping = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

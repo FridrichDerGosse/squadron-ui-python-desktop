@@ -7,4 +7,4 @@
 | ``Authors``: LukasKrah
 """
 
-from ._app import App
+from ._app import App as App
