@@ -7,5 +7,4 @@
 | ``Authors``: LukasKrah
 """
 
-
-from ._tray_window import TrayWindow
+from ._tray_window import TrayWindow as TrayWindow

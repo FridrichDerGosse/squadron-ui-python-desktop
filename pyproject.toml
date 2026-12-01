@@ -109,6 +109,9 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 # Enable `from __future__ import annotations` imports
 future-annotations = true
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["assert"]
+
 [tool.ruff.format]
 # Like Black, use double quotes for strings.
 quote-style = "double"
@@ -145,3 +148,7 @@ line_length = 88
 indent = 4
 atomic = true
 balanced_wrapping = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

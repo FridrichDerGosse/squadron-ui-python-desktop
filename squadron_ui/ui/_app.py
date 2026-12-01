@@ -17,12 +17,10 @@ if tp.TYPE_CHECKING:
 
 class App:
     """
-    Application manager
+    Application manager.
     """
-    __slots__ = (
-        "__tray_window",
-        "__tray_window_visible"
-    )
+
+    __slots__ = ("__tray_window", "__tray_window_visible")
 
     __tray_window: TrayWindow | None
     __tray_window_visible: bool
@@ -30,11 +28,9 @@ class App:
     def __init__(self) -> None:
         self.__tray_window = None
         self.__tray_window_visible = False
-    
+
     def show_tray_window(self) -> None:
         self.__tray_window = TrayWindow()
         self.__tray_window_visible = True
 
         self.__tray_window.mainloop()
-
-

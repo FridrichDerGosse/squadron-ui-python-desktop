@@ -7,6 +7,6 @@
 | ``Authors``: LukasKrah
 """
 
-from ._status_selector import StatusSelector
-from ._user_profile_card import UserProfileCard
-from ._friends_list import FriendsList
+from ._friends_list import FriendsList as FriendsList
+from ._status_selector import StatusSelector as StatusSelector
+from ._user_profile_card import UserProfileCard as UserProfileCard

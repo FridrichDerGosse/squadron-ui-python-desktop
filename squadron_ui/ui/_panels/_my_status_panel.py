@@ -7,10 +7,12 @@
 | ``Authors``: LukasKrah
 """
 
-from customtkinter import CTkFrame, CTkLabel
-from tkinter import Misc
+lazy from tkinter import Misc
 
-from .._components import UserProfileCard, StatusSelector
+from customtkinter import CTkFrame, CTkLabel
+
+from .._components import StatusSelector, UserProfileCard
+
 
 class MyStatusPanel(CTkFrame):
     def __init__(self, master: Misc) -> None:
@@ -24,5 +26,5 @@ class MyStatusPanel(CTkFrame):
         self.__user_profile_card.grid(row=1, column=0, sticky="NSEW")
         self.__status_selector.grid(row=2, column=0, sticky="NSEW")
 
-        self.grid_rowconfigure((1,2), weight=1, uniform="equal_rows")
+        self.grid_rowconfigure((1, 2), weight=1, uniform="equal_rows")
         self.grid_columnconfigure(0, weight=1)

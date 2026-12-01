@@ -11,7 +11,8 @@ import typing as tp
 
 from .._constants import ApiPostPaths
 from .._exceptions import SquadronApiInvalidCredentialsError
-from .._exceptions import SquadronApiInvalidTokenError
+from .._exceptions import SquadronApiUnhashablePasswordError
+from .._exceptions import SquadronApiUserAlreadyRegisteredError
 from .._models import LoginResponse, RegisterResponse
 from ._base_resource import BaseResource
 
@@ -41,13 +42,11 @@ class AuthResource(BaseResource):
         :raises SquadronApiHttpStatusError: If server returned any unknown status
             (1xx or 2xx or 4xx or 5xx)
         """
-        try:
-            response: Response = await self._api_client.post(
-                ApiPostPaths.LOGIN,
-                data={"username": username, "password": password},
-            )
-        except SquadronApiInvalidTokenError as error:
-            raise SquadronApiInvalidCredentialsError from error
+        response: Response = await self._api_client.post(
+            ApiPostPaths.LOGIN,
+            data={"username": username, "password": password},
+            custom_error_codes=[SquadronApiInvalidCredentialsError],
+        )
 
         validated_response: LoginResponse = LoginResponse.model_validate(
             response.json()
@@ -73,6 +72,10 @@ class AuthResource(BaseResource):
         response: Response = await self._api_client.post(
             ApiPostPaths.REGISTER,
             data={"username": username, "password": password},
+            custom_error_codes=[
+                SquadronApiUnhashablePasswordError,
+                SquadronApiUserAlreadyRegisteredError,
+            ],
         )
 
         validated_response: RegisterResponse = RegisterResponse.model_validate(

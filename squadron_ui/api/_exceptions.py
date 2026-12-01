@@ -23,7 +23,7 @@ class SquadronApiError(Exception):
     def __init__(
         self,
         message: str | None = None,
-        *args: tp.Any
+        *args: tp.Any,
     ) -> None:
         """
         SquadronApiError constructor.
@@ -80,10 +80,9 @@ class SquadronApiHttpStatusError(SquadronApiError):
         status_code: int | str = "Unknown",
         message: str | None = None,
         *args: tp.Any,
-        **kwargs: tp.Any,
     ) -> None:
+        self.status_code: int | str = status_code
         super().__init__(
-            message=(message or self._DEFAULT_MESSAGE) + f"(Status {str(status_code)})",
+            f"{message or self._DEFAULT_MESSAGE} (Status {status_code})",
             *args,
-            **kwargs,
         )

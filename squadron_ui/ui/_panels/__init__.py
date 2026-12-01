@@ -7,5 +7,5 @@
 | ``Authors``: LukasKrah
 """
 
-from ._my_status_panel import MyStatusPanel
-from ._friends_panel import FriendsPanel
+from ._friends_panel import FriendsPanel as FriendsPanel
+from ._my_status_panel import MyStatusPanel as MyStatusPanel

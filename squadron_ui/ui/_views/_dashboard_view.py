@@ -11,17 +11,14 @@ import typing as tp
 
 from customtkinter import CTkFrame
 
-
-
-
-from .._panels import MyStatusPanel, FriendsPanel
+from .._panels import FriendsPanel, MyStatusPanel
 
 if tp.TYPE_CHECKING:
     from tkinter import Misc
 
 
 class DashboardView(CTkFrame):
-    """DashboardView class"""
+    """DashboardView class."""
 
     __my_status_panel: MyStatusPanel
     __friends_panel: FriendsPanel

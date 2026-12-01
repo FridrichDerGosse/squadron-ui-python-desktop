@@ -7,9 +7,9 @@ API Resources.
 | ``Authors``: LukasKrah
 """
 
-from ._auth import AuthResource
-from ._user import UserResource
-from ._status import StatusResource
 from ._alert import AlertResource
+from ._auth import AuthResource
+from ._status import StatusResource
+from ._user import UserResource
 
 __all__ = ["AlertResource", "AuthResource", "StatusResource", "UserResource"]

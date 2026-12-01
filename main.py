@@ -7,12 +7,11 @@
 | ``Authors``: LukasKrah
 """
 
-from squadron_ui.ui import App
-
+# ruff: disable[commented-out-code,undocumented-public-function, uncapitalized-environment-variables]
 import asyncio
 import os
 
-with open(".env") as f:
+with open(".env", encoding="utf-8") as f:
     for line in f:
         if "=" in line and not line.startswith("#"):
             key, val = line.strip().split("=", 1)
@@ -26,18 +25,10 @@ api_key = "" if api_key is None else api_key
 
 api = ApiClient(base_url=api_key)
 
-async def test_run():
-    print(await api.auth.login(username="Test5", password="123"))
 
-    print(await api.user.user_all())
-    print(await api.user.user_me())
-    print(await api.user.user(username="test5"))
+async def test_run() -> None:
 
-    print(await api.status.status(username="test5"))
-    print(await api.status.status_me())
-    print(await api.status.status_all())
-
-    print(await api.alert.alerts())
+    pass
 
 
 asyncio.run(test_run())
@@ -46,3 +37,5 @@ asyncio.run(test_run())
 #     app_ui = App()
 #
 #     app_ui.show_tray_window()
+
+# ruff: enable[commented-out-code,undocumented-public-function, uncapitalized-environment-variables]

@@ -16,10 +16,10 @@ from ._exceptions import SquadronApiHttpStatusError
 from ._resources import AlertResource, AuthResource, StatusResource, UserResource
 
 if tp.TYPE_CHECKING:
-    from ._exceptions import SquadronApiError
-    from httpx import Response
+    from httpx import AsyncBaseTransport, Response
 
     from ._constants import ApiGetPaths, ApiPostPaths
+    from ._exceptions import SquadronApiError
 
 
 class ApiClient:
@@ -36,13 +36,32 @@ class ApiClient:
     __status: StatusResource
     __alert: AlertResource
 
-    def __init__(self, base_url: str, timeout: float = 10.0) -> None:
-        self.__client = AsyncClient(base_url=base_url, timeout=timeout)
+    def __init__(
+        self,
+        base_url: str,
+        timeout: float = 10.0,
+        transport: AsyncBaseTransport | None = None,
+    ) -> None:
+        self.__client = AsyncClient(
+            base_url=base_url,
+            timeout=timeout,
+            transport=transport,
+        )
 
         self.__auth = AuthResource(api_client=self)
         self.__user = UserResource(api_client=self)
         self.__status = StatusResource(api_client=self)
         self.__alert = AlertResource(api_client=self)
+
+    async def aclose(self) -> None:
+        """Close the underlying HTTP client."""
+        await self.__client.aclose()
+
+    async def __aenter__(self) -> tp.Self:
+        return self
+
+    async def __aexit__(self, *_: object) -> None:
+        await self.aclose()
 
     def set_token(self, token: str) -> None:
         """
@@ -63,7 +82,7 @@ class ApiClient:
         *,
         params: tp.Mapping[str, str] | None = None,
         data: tp.Mapping[str, tp.Any] | None = None,
-        custom_error_codes: list[SquadronApiError] | None = None,
+        custom_error_codes: tp.Sequence[type[SquadronApiError]] | None = None,
     ) -> Response:
         """
         Send http request to the API.
@@ -72,10 +91,11 @@ class ApiClient:
         :param path: Path to send the request to
         :param params: Parameters to send
         :param data: Data to send
-        :param custom_error_codes: Custom error codes to check for and raise
+        :param custom_error_codes: Custom error classes to check for and raise
         :return: Response
         :raises SquadronApiUnhashablePasswordError: If server returned status 400
         :raises SquadronApiInvalidTokenError: If server returned status 401
+        :raises SquadronApiInvalidCredentialsError: If server returned status 401
         :raises SquadronApiUserNotFoundError: If server returned status 404
         :raises SquadronApiUserAlreadyRegisteredError: If server returned status 409
         :raises SquadronApiHttpStatusError: If server returned any unknown status
@@ -91,9 +111,9 @@ class ApiClient:
         try:
             response.raise_for_status()
         except HTTPStatusError as error:
-            for custom_error_code in custom_error_codes or []:
+            for custom_error_code in custom_error_codes or ():
                 if response.status_code == custom_error_code.STATUS_CODE:
-                    raise custom_error_code from error
+                    raise custom_error_code() from error
             raise SquadronApiHttpStatusError(
                 status_code=response.status_code
             ) from error
@@ -106,7 +126,7 @@ class ApiClient:
         *,
         params: tp.Mapping[str, str] | None = None,
         data: tp.Mapping[str, tp.Any] | None = None,
-        custom_error_codes: list[SquadronApiError] | None = None,
+        custom_error_codes: tp.Sequence[type[SquadronApiError]] | None = None,
     ) -> Response:
         """
         Send http GET request to the API.
@@ -114,7 +134,7 @@ class ApiClient:
         :param path: Path to send the request to
         :param params: Parameters to send
         :param data: Data/Parameters to send
-        :param custom_error_codes: Custom error codes to check for and raise
+        :param custom_error_codes: Custom error classes to check for and raise
         :return: Response
         :raises SquadronApiUnhashablePasswordError: If server returned status 400
         :raises SquadronApiInvalidTokenError: If server returned status 401
@@ -137,7 +157,7 @@ class ApiClient:
         *,
         params: tp.Mapping[str, str] | None = None,
         data: tp.Mapping[str, tp.Any] | None = None,
-        custom_error_codes: list[SquadronApiError] | None = None,
+        custom_error_codes: tp.Sequence[type[SquadronApiError]] | None = None,
     ) -> Response:
         """
         Send http POST request to the API.
@@ -145,10 +165,11 @@ class ApiClient:
         :param path: Path to send the request to
         :param params: Parameters to send
         :param data: Data/Parameters to send
-        :param custom_error_codes: Custom error codes to check for and raise
+        :param custom_error_codes: Custom error classes to check for and raise
         :return: Response
         :raises SquadronApiUnhashablePasswordError: If server returned status 400
         :raises SquadronApiInvalidTokenError: If server returned status 401
+        :raises SquadronApiInvalidCredentialsError: If server returned status 401
         :raises SquadronApiUserNotFoundError: If server returned status 404
         :raises SquadronApiUserAlreadyRegisteredError: If server returned status 409
         :raises SquadronApiHttpStatusError: If server returned any unknown status

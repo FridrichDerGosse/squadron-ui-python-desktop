@@ -7,14 +7,14 @@
 | ``Authors``: LukasKrah
 """
 
-import tkinter
 import typing as tp
-from typing import Any, Optional, Union, Tuple, Callable
 
-from customtkinter import CTkFrame, CTkButton, CTkFont, CTkImage
-from tkinter import Misc, Event
+from customtkinter import CTkButton, CTkFrame
 
-from squadron_ui.models import UserStatus, UserStatusData
+from squadron_ui.models import UserStatus
+
+if tp.TYPE_CHECKING:
+    from tkinter import Event, Misc
 
 
 class SelectorButton(CTkButton):
@@ -42,6 +42,7 @@ class SelectorButton(CTkButton):
 
         super().__init__(
             master,
+            *args,
             text=status.value.name,
             fg_color=status.value.color,
             hover_color=status.value.color,
@@ -49,7 +50,6 @@ class SelectorButton(CTkButton):
             border_color=kwargs["bg_color"],
             corner_radius=10,
             command=lambda: select_callback(self.__index),
-            *args,
             **kwargs,
         )
 
@@ -60,12 +60,20 @@ class SelectorButton(CTkButton):
 
     def __update_style(self) -> None:
         if self.__selected:
-            self.configure(border_color=self.__status.value.color, fg_color=self.__status.value.color)
+            self.configure(
+                border_color=self.__status.value.color,
+                fg_color=self.__status.value.color,
+            )
+        elif self.__hovered:
+            self.configure(
+                border_color=self.__status.value.color,
+                fg_color=self.__status.value.select_color,
+            )
         else:
-            if self.__hovered:
-                self.configure(border_color=self.__status.value.color, fg_color=self.__status.value.select_color)
-            else:
-                self.configure(border_color=self.__status.value.color, fg_color=self.cget("bg_color"))
+            self.configure(
+                border_color=self.__status.value.color,
+                fg_color=self.cget("bg_color"),
+            )
 
     def __on_enter(self, _event: Event) -> None:
         self.__hovered = True

@@ -10,6 +10,7 @@ API User Resource to get user information.
 import typing as tp
 
 from .._constants import ApiGetPaths
+from .._exceptions import SquadronApiInvalidTokenError, SquadronApiUserNotFoundError
 from .._models import UserResponse, UserResponseList
 from ._base_resource import BaseResource
 
@@ -43,6 +44,10 @@ class UserResource(BaseResource):
         response: Response = await self._api_client.get(
             ApiGetPaths.USER,
             params={"username": username},
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
         )
 
         validated_response: UserResponse = UserResponse.model_validate(response.json())
@@ -60,13 +65,19 @@ class UserResource(BaseResource):
         :raises SquadronApiHttpStatusError: If server returned any unknown status
             (1xx or 2xx or 4xx or 5xx)
         """
-        response: Response = await self._api_client.get(ApiGetPaths.USER_ME)
+        response: Response = await self._api_client.get(
+            ApiGetPaths.USER_ME,
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
+        )
 
         validated_response: UserResponse = UserResponse.model_validate(response.json())
 
         return validated_response
 
-    async def user_all(self) -> UserResponseList:
+    async def user_all(self) -> list[UserResponse]:
         """
         GET /user/all - get all users information.
 
@@ -77,9 +88,15 @@ class UserResource(BaseResource):
         :raises SquadronApiHttpStatusError: If server returned any unknown status
             (1xx or 2xx or 4xx or 5xx)
         """
-        response: Response = await self._api_client.get(ApiGetPaths.USER_ALL)
+        response: Response = await self._api_client.get(
+            ApiGetPaths.USER_ALL,
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
+        )
 
-        validated_response: UserResponseList = UserResponseList.validate_python(
+        validated_response: list[UserResponse] = UserResponseList.validate_python(
             response.json()
         )
 

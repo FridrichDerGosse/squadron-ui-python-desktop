@@ -6,13 +6,13 @@
 | ``Created``: 01.12.2026
 | ``Authors``: LukasKrah
 """
-from tkinter import Misc
 
-from customtkinter import CTkLabel, CTkFrame
+lazy from tkinter import Misc
+
+from customtkinter import CTkFrame, CTkLabel
 
 
 class FriendRow(CTkFrame):
-
     def __init__(self, master: Misc, name: str, status: str) -> None:
         super().__init__(master)
 

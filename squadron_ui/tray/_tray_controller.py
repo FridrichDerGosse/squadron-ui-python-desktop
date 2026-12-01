@@ -42,5 +42,4 @@ class TrayController:
 
     # endregion
 
-    def __init__(self) -> None:
-        ...
+    def __init__(self) -> None: ...

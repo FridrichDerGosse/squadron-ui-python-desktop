@@ -4,3 +4,6 @@ ruff~=0.17.6
 pystray~=0.19.5
 pillow
 httpx
+pydantic
+pytest
+pytest_asyncio

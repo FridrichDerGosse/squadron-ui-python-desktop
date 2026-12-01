@@ -7,12 +7,12 @@
 | ``Authors``: LukasKrah
 """
 
+lazy from tkinter import Misc
+
 from customtkinter import CTkFrame, CTkLabel
-from tkinter import Misc
 
 
 class UserProfileCard(CTkFrame):
-
     def __init__(self, master: Misc) -> None:
         super().__init__(master)
 

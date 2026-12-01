@@ -10,11 +10,14 @@ Alert API Resource for handling alerts.
 import typing as tp
 
 from .._constants import ApiGetPaths
+from .._exceptions import SquadronApiInvalidTokenError, SquadronApiUserNotFoundError
 from .._models import AlertResponseList
 from ._base_resource import BaseResource
 
 if tp.TYPE_CHECKING:
     from httpx import Response
+
+    from .._models import AlertResponse
 
 
 class AlertResource(BaseResource):
@@ -26,7 +29,7 @@ class AlertResource(BaseResource):
 
     __slots__: tuple[str, ...] = ()
 
-    async def alerts(self) -> AlertResponseList:
+    async def alerts(self) -> list[AlertResponse]:
         """
         GET /alerts - get all alerts not yet received by current user.
 
@@ -37,9 +40,15 @@ class AlertResource(BaseResource):
         :raises SquadronApiHttpStatusError: If server returned any unknown status
             (1xx or 2xx or 4xx or 5xx)
         """
-        response: Response = await self._api_client.get(ApiGetPaths.ALERTS)
+        response: Response = await self._api_client.get(
+            ApiGetPaths.ALERTS,
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
+        )
 
-        validated_response: AlertResponseList = AlertResponseList.validate_python(
+        validated_response: list[AlertResponse] = AlertResponseList.validate_python(
             response.json()
         )
 

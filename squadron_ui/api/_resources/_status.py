@@ -10,6 +10,7 @@ API Status Resource to get the extra status, set by the user.
 import typing as tp
 
 from .._constants import ApiGetPaths
+from .._exceptions import SquadronApiInvalidTokenError, SquadronApiUserNotFoundError
 from .._models import StatusResponse, StatusResponseList
 from ._base_resource import BaseResource
 
@@ -43,6 +44,10 @@ class StatusResource(BaseResource):
         response: Response = await self._api_client.get(
             ApiGetPaths.STATUS,
             params={"username": username},
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
         )
 
         validated_response: StatusResponse = StatusResponse.model_validate(
@@ -62,7 +67,13 @@ class StatusResource(BaseResource):
         :raises SquadronApiHttpStatusError: If server returned any unknown status
             (1xx or 2xx or 4xx or 5xx)
         """
-        response: Response = await self._api_client.get(ApiGetPaths.STATUS_ME)
+        response: Response = await self._api_client.get(
+            ApiGetPaths.STATUS_ME,
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
+        )
 
         validated_response: StatusResponse = StatusResponse.model_validate(
             response.json()
@@ -70,9 +81,9 @@ class StatusResource(BaseResource):
 
         return validated_response
 
-    async def status_all(self) -> StatusResponseList:
+    async def status_all(self) -> list[StatusResponse]:
         """
-        - GET /status/all - get all users status^.
+        GET /status/all - get all users status.
 
         :return: Validated server response.
         :raises ValidationError: If the response could not be validated.
@@ -81,9 +92,15 @@ class StatusResource(BaseResource):
         :raises SquadronApiHttpStatusError: If server returned any unknown status
             (1xx or 2xx or 4xx or 5xx)
         """
-        response: Response = await self._api_client.get(ApiGetPaths.STATUS_ALL)
+        response: Response = await self._api_client.get(
+            ApiGetPaths.STATUS_ALL,
+            custom_error_codes=[
+                SquadronApiInvalidTokenError,
+                SquadronApiUserNotFoundError,
+            ],
+        )
 
-        validated_response: StatusResponseList = StatusResponseList.validate_python(
+        validated_response: list[StatusResponse] = StatusResponseList.validate_python(
             response.json()
         )
 
